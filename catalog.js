@@ -73,5 +73,13 @@ window.CATALOG = [
     desc: "30 天职场肉鸽生存，平衡理智、存款、摸鱼值与老板忍耐度，收集摸鱼道具。",
     meta: "30 天肉鸽 · 12 结局 · 配图事件",
     cover: "covers/work.jpg"
+  }，
+  {
+    type: "test",
+    slug: "konbini",
+    title: "你其实是一件什么便利店商品",
+    desc: "8 道深夜扫码直觉题，打印你的专属《便利店人格小票》、情绪成分表与凑单搭子。",
+    meta: "8 题 · 6 款商品 · 扫码音效",
+    cover: "covers/konbini.jpg"
   }
 ];
