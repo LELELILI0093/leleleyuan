@@ -67,3 +67,11 @@ window.CATALOG = [
     cover: "covers/work.jpg"
   }
 ];
+{
+    type: "test",
+    slug: "cat",
+    title: "你的灵魂是一只什么猫",
+    desc: "10 道日常直觉题，解锁 6 种专属手绘猫格、四维指标与《猫猫领养证》海报。",
+    meta: "10 题 · 6 种猫格 · 可保存海报",
+    cover: "covers/cat.jpg"
+  },
