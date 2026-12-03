@@ -81,5 +81,13 @@ window.CATALOG = [
     desc: "8 道深夜扫码直觉题，打印你的专属《便利店人格小票》、情绪成分表与凑单搭子。",
     meta: "8 题 · 6 款商品 · 扫码音效",
     cover: "covers/konbini.jpg"
+  },
+  {
+    type: "game",
+    slug: "nightmatch",
+    title: "宵了个夜 · 深夜大排档三消",
+    desc: "叠层盲盒 7 格三消大挑战，第 1 关开胃热身，第 2 关地狱大排档自带三大救命道具。",
+    meta: "3 大关卡 · 12 种夜宵 · 上头三消",
+    cover: "covers/nightmatch.jpg"
   }
 ];
