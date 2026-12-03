@@ -73,7 +73,7 @@ window.CATALOG = [
     desc: "30 天职场肉鸽生存，平衡理智、存款、摸鱼值与老板忍耐度，收集摸鱼道具。",
     meta: "30 天肉鸽 · 12 结局 · 配图事件",
     cover: "covers/work.jpg"
-  }，
+  },
   {
     type: "test",
     slug: "konbini",
