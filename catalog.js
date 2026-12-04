@@ -10,6 +10,14 @@ window.HUB_CONFIG = {
 
 window.CATALOG = [
   {
+    type: "test",
+    slug: "bbti",
+    title: "BBTI 出厂代码 · 测测你是哪种神金人格",
+    desc: "不整晦涩心理学！20 道脑洞大白话灵魂拷问，解锁 16 种四字母抽象代码、出厂瑕疵声明与暗黑波普杂志长图。",
+    meta: "20 题 · 16 种代码 · 波普画报",
+    cover: "covers/bbti.jpg"
+  },
+  {
     type: "game",
     slug: "elevator",
     title: "电梯社死 15 秒 · 视线潜行与拍飞寒暄",
