@@ -20,6 +20,14 @@ window.CATALOG = [
   },
   {
     type: "test",
+    slug: "enneagram",
+    title: "阿卡那九芒星 · 九型人格占卜",
+    desc: "3D 扇形塔罗与星盘摆锤占卜，测出主型、侧翼、Tritype 与压力成长星轨。",
+    meta: "27 题 · 9 张塔罗 · 9 首配乐",
+    cover: "covers/enneagram.jpg"
+  },
+  {
+    type: "test",
     slug: "vinyl",
     title: "你的灵魂是一张什么专辑",
     desc: "8 道深夜直觉调频题，匹配 6 张独立黑胶母盘，可现场试听 6 种独立编曲。",
