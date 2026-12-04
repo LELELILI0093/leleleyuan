@@ -28,6 +28,14 @@ window.CATALOG = [
   },
   {
     type: "test",
+    slug: "psyche",
+    title: "SYNAPSE 3D · 全息潜意识体检",
+    desc: "3D 神经球交互、2.5 秒闪现罗夏墨迹与毫秒级犹豫捕捉，测出大五 OCEAN 与依恋象限。",
+    meta: "20 项扫描 · 3D 交互 · 反应测谎",
+    cover: "covers/psyche.jpg"
+  },
+  {
+    type: "test",
     slug: "vinyl",
     title: "你的灵魂是一张什么专辑",
     desc: "8 道深夜直觉调频题，匹配 6 张独立黑胶母盘，可现场试听 6 种独立编曲。",
