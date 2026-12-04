@@ -10,6 +10,14 @@ window.HUB_CONFIG = {
 
 window.CATALOG = [
   {
+    type: "game",
+    slug: "elevator",
+    title: "电梯社死 15 秒 · 视线潜行与拍飞寒暄",
+    desc: "连闯张总、二姨、前任三层噩梦电梯！长按假装看微信、对方盯你瞬间松手、抬手拍飞夺命寒暄气泡。",
+    meta: "反应潜行 · 3 层挑战 · 战报长图",
+    cover: "covers/elevator.jpg"
+  },
+  {
     type: "test",
     slug: "stage",
     title: "世界是个草台班子 · 你在剧组里演什么角色",
