@@ -10,6 +10,14 @@ window.HUB_CONFIG = {
 
 window.CATALOG = [
   {
+    type: "game",
+    slug: "planner",
+    title: "黑心策划模拟器 · 把玩家骗到凌晨三点",
+    desc: "坐进后台控制台！靠暗改死局、省内排名绑架与 30s 弱智广告把玩家拖到凌晨三点，小心别让他睡着或气到卸载。",
+    meta: "后台整蛊 · 38 条弹幕 · 5 种结局",
+    cover: "covers/planner.jpg"
+  },
+  {
     type: "test",
     slug: "court",
     title: "荒诞灵魂法庭 · 你的精神罪名判决书",
