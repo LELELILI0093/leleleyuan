@@ -29,7 +29,10 @@
     </footer>
   </div>
 
-  <script src="../catalog.js"></script>
-  <script src="../hub.js"></script>
+  <script>
+    var v = Date.now();
+    document.write('<script src="../catalog.js?v=' + v + '"><\/script>');
+    document.write('<script src="../hub.js?v=' + v + '"><\/script>');
+  </script>
 </body>
 </html>
