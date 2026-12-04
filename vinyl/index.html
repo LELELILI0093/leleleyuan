@@ -1529,15 +1529,75 @@ p {
       toast: document.getElementById("toast")
     };
 
-    function ensureAudio() {
-      if (!audioCtx) {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return null;
-        audioCtx = new Ctx();
+    let iosAudioUnlocked = false;
+    let masterGain = null;
+
+    function getMasterOut(ctx) {
+      if (masterGain && masterGain.context === ctx) return masterGain;
+      try {
+        const comp = ctx.createDynamicsCompressor();
+        comp.threshold.value = -14;
+        comp.knee.value = 18;
+        comp.ratio.value = 4;
+        comp.attack.value = 0.005;
+        comp.release.value = 0.15;
+        const g = ctx.createGain();
+        g.gain.value = 1.85;
+        g.connect(comp);
+        comp.connect(ctx.destination);
+        masterGain = g;
+        return masterGain;
+      } catch (e) {
+        return ctx.destination;
       }
-      if (audioCtx.state === "suspended") audioCtx.resume();
+    }
+
+    function unlockIosAudioChannel() {
+      try {
+        if (navigator.audioSession && navigator.audioSession.type !== "playback") {
+          navigator.audioSession.type = "playback";
+        }
+      } catch (e) {}
+
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return null;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state !== "running") {
+        audioCtx.resume().then(() => {
+          iosAudioUnlocked = true;
+        }).catch(() => {});
+      } else {
+        iosAudioUnlocked = true;
+      }
+      if (!iosAudioUnlocked) {
+        try {
+          const b = audioCtx.createBuffer(1, 1, 22050);
+          const s = audioCtx.createBufferSource();
+          s.buffer = b;
+          s.connect(audioCtx.destination);
+          s.start(0);
+        } catch (e) {}
+      }
       return audioCtx;
     }
+
+    function ensureAudio() {
+      const ctx = unlockIosAudioChannel();
+      if (ctx && ctx.state !== "running") {
+        ctx.resume().catch(() => {});
+      }
+      return ctx;
+    }
+
+    ["touchend", "click"].forEach((evt) => {
+      document.addEventListener(evt, unlockIosAudioChannel, false);
+    });
+    document.addEventListener("WeixinJSBridgeReady", unlockIosAudioChannel, false);
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible" && state.isPlaying) {
+        ensureAudio();
+      }
+    });
 
     function getNoiseBuffer(ctx) {
       if (noiseBuf && noiseBuf.sampleRate === ctx.sampleRate) return noiseBuf;
@@ -1558,7 +1618,7 @@ p {
       gain.gain.setValueAtTime(vol, t);
       gain.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
       osc.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(getMasterOut(ctx));
       osc.start(t);
       osc.stop(t + 0.2);
     }
@@ -1574,7 +1634,7 @@ p {
       gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
       src.connect(filter);
       filter.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(getMasterOut(ctx));
       src.start(t);
       src.stop(t + dur + 0.02);
     }
@@ -1594,7 +1654,7 @@ p {
       gain.gain.exponentialRampToValueAtTime(0.0008, t + dur);
       osc.connect(filter);
       filter.connect(gain);
-      gain.connect(ctx.destination);
+      gain.connect(getMasterOut(ctx));
       osc.start(t);
       osc.stop(t + dur + 0.04);
     }
@@ -1755,16 +1815,25 @@ p {
       el.playMeterBar.classList.add("active");
       setPlayButtonUi(true);
 
+      const ctx = ensureAudio();
       const alb = state.album;
       const stepMs = GENRE_STEP_MS[alb.id] || 320;
-      const trigger = () => {
+      const startLoop = () => {
         if (!state.isPlaying) return;
-        playGenreStep(alb.id, chordStep);
-        chordStep += 1;
+        const trigger = () => {
+          if (!state.isPlaying) return;
+          playGenreStep(alb.id, chordStep);
+          chordStep += 1;
+        };
+        trigger();
+        clearInterval(playTimer);
+        playTimer = setInterval(trigger, stepMs);
       };
-      trigger();
-      clearInterval(playTimer);
-      playTimer = setInterval(trigger, stepMs);
+      if (ctx && ctx.state !== "running") {
+        ctx.resume().then(startLoop).catch(startLoop);
+      } else {
+        startLoop();
+      }
     }
 
     function showToast(msg) {
@@ -2123,7 +2192,19 @@ p {
     el.btnAudioToggle.addEventListener("click", () => {
       state.soundOn = !state.soundOn;
       setAudioUi(state.soundOn);
-      if (!state.soundOn) stopAlbumPlayback();
+      if (!state.soundOn) {
+        stopAlbumPlayback();
+      } else {
+        const ctx = ensureAudio();
+        if (ctx) {
+          const playPing = () => {
+            playSoftNote(523.25);
+            setTimeout(() => playSoftNote(659.25), 90);
+          };
+          if (ctx.state !== "running") ctx.resume().then(playPing).catch(playPing);
+          else playPing();
+        }
+      }
       showToast(state.soundOn ? "已开启唱机音频" : "已静音");
     });
 

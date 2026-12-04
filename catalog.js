@@ -1,20 +1,5 @@
 /* =========================================================
  * 趣味游乐场 · 作品总清单（以后上新只需改这一个文件！）
- *
- * 上新 3 步：
- * 1. 新建文件夹放入作品的 index.html（例如：horoscope/index.html）
- * 2. 把封面图放进 covers/ 文件夹（例如：covers/horoscope.jpg）
- * 3. 在下方数组里复制一段 {...} 粘贴到想显示的位置并改好信息即可
- *
- * 字段说明：
- * - type: "test"（性格测试）或 "game"（互动游戏）
- * - slug: 作品文件夹名（不含斜杠）
- * - title: 标题
- * - desc: 一句话简介
- * - meta: 底部简短信息（题数、结局数、时长等）
- * - cover: 封面图路径（留空则自动显示占位色块）
- * - featured: true 表示该分类下以大图置顶展示（每个分类建议最多设 1 个）
- * - hidden: true 表示暂时隐藏不下架，想重新显示删掉这行即可
  * ========================================================= */
 
 window.HUB_CONFIG = {
@@ -26,12 +11,36 @@ window.HUB_CONFIG = {
 window.CATALOG = [
   {
     type: "test",
+    slug: "mbti",
+    title: "荣格八维 × MBTI 深度人格测评",
+    desc: "32 道 5 级量表题，测算四维倾向、A/T 亚型、荣格八维认知雷达图与高压阴影。",
+    meta: "32 题 · 八维雷达 · 专业长图",
+    cover: "covers/mbti.jpg",
+    featured: true
+  },
+  {
+    type: "test",
     slug: "vinyl",
     title: "你的灵魂是一张什么专辑",
     desc: "8 道深夜直觉调频题，匹配 6 张独立黑胶母盘，可现场试听 6 种独立编曲。",
     meta: "8 题 · 6 种编曲 · 可保存海报",
-    cover: "covers/vinyl.jpg",
-    featured: true
+    cover: "covers/vinyl.jpg"
+  },
+  {
+    type: "test",
+    slug: "cat",
+    title: "你的灵魂是一只什么猫",
+    desc: "10 道猫咪视角性格题，解锁 6 种手绘猫格画像、性格配方与铲屎官指南。",
+    meta: "10 题 · 6 种猫格 · 手绘拼贴",
+    cover: "covers/cat.jpg"
+  },
+  {
+    type: "test",
+    slug: "konbini",
+    title: "24 小时便利店人格小票",
+    desc: "8 道深夜便利店情景题，扫码结账打印你的专属人格小票与限定商品。",
+    meta: "8 题 · 6 款商品 · 扫码音效",
+    cover: "covers/konbini.jpg"
   },
   {
     type: "test",
@@ -45,17 +54,18 @@ window.CATALOG = [
     type: "test",
     slug: "palace",
     title: "穿越回宫斗剧，你能活过第几集",
-    desc: "18 道现代灵魂闯后宫的离谱情境题，生成 12 种结局与朱砂印章判决书。",
-    meta: "18 题 · 12 结局 · 国潮插画",
+    desc: "后宫宫斗 / 朝堂摸鱼双路线 18 题，生成 12 种国潮插画结局与朱砂判决书。",
+    meta: "18 题 · 双路线 · 国潮插画",
     cover: "covers/palace.jpg"
   },
   {
-    type: "test",
-    slug: "cat",
-    title: "你的灵魂是一只什么猫",
-    desc: "10 道日常直觉题，解锁 6 种专属手绘猫格、四维指标与《猫猫领养证》海报。",
-    meta: "10 题 · 6 种猫格 · 可保存海报",
-    cover: "covers/cat.jpg"
+    type: "game",
+    slug: "nightmatch",
+    title: "宵了个夜 · 大排档叠层三消",
+    desc: "深夜大排档 3D 麻将三消，3 关进阶难度、3 大救命道具、盲盒牌堆与洗脑 BGM。",
+    meta: "3 关挑战 · 复活机制 · 战报海报",
+    cover: "covers/nightmatch.jpg",
+    featured: true
   },
   {
     type: "game",
@@ -63,8 +73,7 @@ window.CATALOG = [
     title: "相亲与暧昧聊天生存模拟器",
     desc: "双手机视角 10 位奇葩对象，含朋友圈搜证、2.5 秒撤回与 53 种离谱结局。",
     meta: "10 位对象 · 53 结局 · 微信拟真",
-    cover: "covers/chat.jpg",
-    featured: true
+    cover: "covers/chat.jpg"
   },
   {
     type: "game",
@@ -73,21 +82,5 @@ window.CATALOG = [
     desc: "30 天职场肉鸽生存，平衡理智、存款、摸鱼值与老板忍耐度，收集摸鱼道具。",
     meta: "30 天肉鸽 · 12 结局 · 配图事件",
     cover: "covers/work.jpg"
-  },
-  {
-    type: "test",
-    slug: "konbini",
-    title: "你其实是一件什么便利店商品",
-    desc: "8 道深夜扫码直觉题，打印你的专属《便利店人格小票》、情绪成分表与凑单搭子。",
-    meta: "8 题 · 6 款商品 · 扫码音效",
-    cover: "covers/konbini.jpg"
-  },
-  {
-    type: "game",
-    slug: "nightmatch",
-    title: "宵了个夜 · 深夜大排档三消",
-    desc: "叠层盲盒 7 格三消大挑战，第 1 关开胃热身，第 2 关地狱大排档自带三大救命道具。",
-    meta: "3 大关卡 · 12 种夜宵 · 上头三消",
-    cover: "covers/nightmatch.jpg"
   }
 ];
