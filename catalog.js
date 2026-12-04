@@ -44,6 +44,14 @@ window.CATALOG = [
   },
   {
     type: "test",
+    slug: "aquarium",
+    title: "口袋水族馆 · 测测你的精神海洋生物",
+    desc: "3D 透明玻璃生态球、戳水泡、开珍珠贝壳与潜海深度调节，测出 8 种软萌海洋生物与领养证。",
+    meta: "12 题 · 8 只萌宠 · 8 首八音盒",
+    cover: "covers/aquarium.jpg"
+  },
+  {
+    type: "test",
     slug: "vinyl",
     title: "你的灵魂是一张什么专辑",
     desc: "8 道深夜直觉调频题，匹配 6 张独立黑胶母盘，可现场试听 6 种独立编曲。",
