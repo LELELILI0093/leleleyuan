@@ -10,6 +10,14 @@ window.HUB_CONFIG = {
 
 window.CATALOG = [
   {
+    type: "test",
+    slug: "stage",
+    title: "世界是个草台班子 · 你在剧组里演什么角色",
+    desc: "拍场记板、贴银胶带抢修道具、调追光灯色片与机械提词器，测出你在草台剧组里的真实岗位，拉幕领奖并魔改杀青海报。",
+    meta: "10 幕救场 · 4 套立绘 · 8 首合奏配乐",
+    cover: "covers/stage.jpg"
+  },
+  {
     type: "game",
     slug: "planner",
     title: "黑心策划模拟器 · 把玩家骗到凌晨三点",
