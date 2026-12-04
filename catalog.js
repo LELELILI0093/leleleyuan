@@ -11,6 +11,14 @@ window.HUB_CONFIG = {
 window.CATALOG = [
   {
     type: "test",
+    slug: "court",
+    title: "荒诞灵魂法庭 · 你的精神罪名判决书",
+    desc: "敲法槌认罪、刮开涂黑证词、旋转测谎仪与天平砝码，12 项物理取证宣判你的精神罪名。",
+    meta: "12 题 · 4 种物理交互 · 8 首配乐",
+    cover: "covers/court.jpg"
+  },
+  {
+    type: "test",
     slug: "mbti",
     title: "荣格八维 × MBTI 深度人格测评",
     desc: "32 道 5 级量表题，测算四维倾向、A/T 亚型、荣格八维认知雷达图与高压阴影。",
