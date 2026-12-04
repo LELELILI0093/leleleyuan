@@ -36,6 +36,14 @@ window.CATALOG = [
   },
   {
     type: "test",
+    slug: "chrono",
+    title: "时空调频局 · 你的灵魂属于哪个年代",
+    desc: "360° 短波星盘、35mm 胶片放大镜、真空管矩阵与卡座琴键，锁定 8 大灵魂年代与时空车票。",
+    meta: "16 题 · 4 种物理交互 · 8 首年代配乐",
+    cover: "covers/chrono.jpg"
+  },
+  {
+    type: "test",
     slug: "vinyl",
     title: "你的灵魂是一张什么专辑",
     desc: "8 道深夜直觉调频题，匹配 6 张独立黑胶母盘，可现场试听 6 种独立编曲。",
