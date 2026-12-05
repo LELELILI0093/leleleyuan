@@ -11,6 +11,14 @@ window.HUB_CONFIG = {
 window.CATALOG = [
   {
     type: "test",
+    slug: "dog",
+    title: "灵魂小狗收容所 · 测测你的灵魂是什么小狗",
+    desc: "12 道软萌小狗视角日常题，解锁 12 只手绘水彩小狗（含黑/赤/白三色柴犬切换）、专属互动彩蛋与领养证长图。",
+    meta: "12 题 · 12 只手绘萌狗 · 全图鉴",
+    cover: "covers/dog.jpg"
+  },
+  {
+    type: "test",
     slug: "bbti",
     title: "BBTI 出厂代码 · 测测你是哪种神金人格",
     desc: "不整晦涩心理学！20 道脑洞大白话灵魂拷问，解锁 16 种四字母抽象代码、出厂瑕疵声明与暗黑波普杂志长图。",
