@@ -2,23 +2,34 @@
 <html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <title>互动游戏合集 | 趣味游乐场</title>
   <meta name="description" content="原创手机互动生存小游戏合集，免登录打开即玩，支持多结局图鉴。" />
-  <link rel="stylesheet" href="../hub.css" />
+  <link rel="stylesheet" href="../hub.css?v=20261205" />
 </head>
 <body data-mode="games" data-base="../">
   <div class="app-frame">
     <header class="masthead">
       <div class="masthead-row">
-        <a id="hub-brand" class="brand-title" href="../">趣味游乐场</a>
-        <span id="hub-sub" class="brand-sub">免登录 · 打开即玩</span>
+        <div class="brand-group">
+          <a id="hub-brand" class="brand-title" href="../">趣味游乐场</a>
+          <span id="hub-sub" class="brand-sub">免登录 · 打开即玩</span>
+        </div>
+        <button type="button" class="random-pill" id="random-btn" aria-label="随机推荐一个作品">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>
+          <span>随机一局</span>
+        </button>
       </div>
-      <nav class="segmented" aria-label="合集切换">
-        <a class="seg-item" href="../">全部</a>
-        <a class="seg-item" href="../tests/">性格测试</a>
-        <a class="seg-item active" href="./">互动游戏</a>
-      </nav>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </span>
+        <input id="hub-search" class="search-input" type="search" placeholder="搜作品名或主题，如 塔罗 / 小狗 / 职场…" autocomplete="off" />
+        <button type="button" id="search-clear" class="search-clear" aria-label="清除搜索">×</button>
+      </div>
+
+      <nav id="filter-strip" class="filter-strip" aria-label="分类筛选"></nav>
     </header>
 
     <main id="hub-feed" class="feed"></main>
@@ -27,6 +38,20 @@
       <span id="hub-foot-brand">趣味游乐场</span>
       <span id="hub-foot-note">测完可保存专属海报</span>
     </footer>
+  </div>
+
+  <div class="modal-backdrop" id="random-modal-backdrop">
+    <div class="random-modal" role="dialog" aria-modal="true" aria-labelledby="rm-title">
+      <div class="rm-eyebrow">RANDOM PICK · 随机推荐</div>
+      <div class="rm-thumb"><img id="rm-img" alt="" /></div>
+      <h3 class="rm-title" id="rm-title"></h3>
+      <p class="rm-desc" id="rm-desc"></p>
+      <div class="rm-actions">
+        <a id="rm-go" class="rm-btn-primary" href="./">立刻开玩</a>
+        <button type="button" id="rm-reroll" class="rm-btn-sec">换一个</button>
+      </div>
+      <button type="button" id="rm-close" class="rm-close">返回首页</button>
+    </div>
   </div>
 
   <script>
