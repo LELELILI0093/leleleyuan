@@ -11,6 +11,16 @@ window.HUB_CONFIG = {
 window.CATALOG = [
   {
     type: "test",
+    slug: "bread",
+    title: "云朵面包房 · 测测你是一只什么小面包",
+    desc: "推开木门开启五大烘焙工序！解锁 10 只日式手绘软萌小面包（可 Q 弹捏捏、装进牛皮纸袋），附全图鉴与烘焙小票长图。",
+    meta: "10 只手绘萌包 · 烘焙工序 · 小票长图",
+    cover: "covers/bread.jpg",
+    tags: ["治愈萌宠"],
+    isNew: true
+  },
+  {
+    type: "test",
     slug: "qian",
     title: "朱砂灵签阁 · 摇筒求签与掷茭杯",
     desc: "明丽宋韵宣纸古刹！亲手摇晃精雕红木签筒、掷红木茭杯问圣杯天意，解锁 6 幅宋韵工笔吉兆画、朱丝栏竖排签诗与护身吉印长图。",
