@@ -11,6 +11,16 @@ window.HUB_CONFIG = {
 window.CATALOG = [
   {
     type: "test",
+    slug: "qian",
+    title: "朱砂灵签阁 · 摇筒求签与掷茭杯",
+    desc: "明丽宋韵宣纸古刹！亲手摇晃精雕红木签筒、掷红木茭杯问圣杯天意，解锁 6 幅宋韵工笔吉兆画、朱丝栏竖排签诗与护身吉印长图。",
+    meta: "摇筒求签 · 掷茭杯 · 宋韵宣纸长图",
+    cover: "covers/qian.jpg",
+    tags: ["占卜玄学"],
+    isNew: true
+  },
+  {
+    type: "test",
     slug: "tarot",
     title: "星辰塔罗神殿 · 传统大阿卡那占卜",
     desc: "22 张古典金箔独立牌面！亲手划圈揉牌聚能、一刀切牌定正逆、拖拽扇面入位，解锁鎏金神谕圣卷、3D 流光大牌鉴赏与隐藏底牌。",
