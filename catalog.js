@@ -10,6 +10,16 @@ window.HUB_CONFIG = {
 
 window.CATALOG = [
   {
+    type: "test",
+    slug: "closet",
+    title: "衣橱戒断门诊 · 买衣服成瘾治疗方案",
+    desc: "剪掉牛皮纸剁手吊牌挂号问诊！10 道试衣间扎心行为自查，亲手盖下准予戒断红章，解锁 6 大手绘水彩剁手症候群、买衣劝退冷静器、72h 警戒封条与处方长图。",
+    meta: "6 大水彩症型 · 劝退冷静器 · 处方长图",
+    cover: "covers/closet.jpg",
+    tags: ["抽象整活"],
+    isNew: true
+  },
+  {
     type: "game",
     slug: "capybara",
     title: "卡皮巴拉叠橘子 · 温泉情绪稳定大挑战",
