@@ -10,6 +10,17 @@ window.HUB_CONFIG = {
 
 window.CATALOG = [
   {
+    id: "boba",
+    title: "情绪手摇茶吧",
+    subtitle: "33种真实原料自由搭配，手摇定制你的今日特调与茶系性格侧写",
+    type: "game",
+    tags: ["治愈萌宠"],
+    cover: "covers/boba.jpg",
+    url: "boba/",
+    badge: "新上线",
+    isNew: true
+  },
+  {
     type: "test",
     slug: "closet",
     title: "衣橱戒断门诊 · 买衣服成瘾治疗方案",
