@@ -10,14 +10,13 @@ window.HUB_CONFIG = {
 
 window.CATALOG = [
   {
-    id: "boba",
-    title: "情绪手摇茶吧",
-    subtitle: "33种真实原料自由搭配，手摇定制你的今日特调与茶系性格侧写",
     type: "game",
-    tags: ["治愈萌宠"],
+    slug: "boba",
+    title: "情绪手摇茶吧 · 定制你的今日特调",
+    desc: "33 种真实茶底、奶底与手绘水彩小料自由组合！亲手摇杯插吸管，解锁 12 款经典招牌 + 3 款隐藏限定特调、由茶见人性格侧写与专属杯贴海报。",
+    meta: "33 种原料 · 12 招牌 + 3 隐藏 · 性格侧写",
     cover: "covers/boba.jpg",
-    url: "boba/",
-    badge: "新上线",
+    tags: ["治愈萌宠"],
     isNew: true
   },
   {
