@@ -1052,8 +1052,8 @@
         const pool = L < 3 ? [ITEM_CATALOG[0]] : ITEM_CATALOG.filter((it) => L >= it.minLayer);
         const tpl = pool[Math.floor(Math.random() * pool.length)];
         /* Smooth 500-layer zen flow difficulty curve */
-        const speed = 0.0185 + Math.min(0.036, L * 0.000085);
-        const amp = Math.min(W * 0.35, 76 + L * 0.22);
+        const speed = 0.022 + Math.min(0.044, L * 0.00014);
+        const amp = Math.min(W * 0.37, 82 + L * 0.28);
         active = { ...tpl, mode: "swing", x: W * 0.5, y: getTowerTopY() - 168, vy: 0, speed, amp };
       }
 
@@ -1515,15 +1515,15 @@
             const supportCenterX = stack.length
               ? W * 0.5 + stack[stack.length - 1].dx + getTowerSwayX(supportY)
               : W * 0.5;
-            const supportHalfW = stack.length ? stack[stack.length - 1].w * 0.62 : 52;
+            const supportHalfW = stack.length ? stack[stack.length - 1].w * 0.54 : 46;
 
             if (active.y + active.h * 0.45 >= supportY) {
               const dx = active.x - supportCenterX;
-              if (Math.abs(dx) <= supportHalfW + active.w * 0.30) {
-                const isPerfect = Math.abs(dx) <= 16;
+              if (Math.abs(dx) <= supportHalfW + active.w * 0.22) {
+                const isPerfect = Math.abs(dx) <= 13;
                 const snapDx = isPerfect
                   ? (stack.length ? stack[stack.length - 1].dx : 0)
-                  : (stack.length ? stack[stack.length - 1].dx + dx * 0.70 : dx * 0.70);
+                  : (stack.length ? stack[stack.length - 1].dx + dx * 0.80 : dx * 0.80);
 
                 const landedY = supportY - active.h * 0.42;
                 stack.push({
@@ -1532,7 +1532,7 @@
                 });
 
                 ladleCharge = Math.min(3, ladleCharge + 1);
-                const maxSway = Math.min(19, 6 + stack.length * 0.032);
+                const maxSway = Math.min(24, 8 + stack.length * 0.045);
                 if (isPerfect) {
                   combo++; maxCombo = Math.max(maxCombo, combo);
                   score += active.pts + combo * 10;
@@ -1542,7 +1542,7 @@
                   floatTexts.push({ x: active.x, y: landedY - 24, txt: combo > 1 ? `完美！COMBO ×${combo}` : "完美居中！", a: 1, col: "#FFE066" });
                 } else {
                   combo = 0; score += active.pts;
-                  swayAmp = stack.length < 4 ? 0 : Math.min(maxSway, swayAmp + Math.abs(dx) * 0.026);
+                  swayAmp = stack.length < 3 ? 0 : Math.min(maxSway, swayAmp + Math.abs(dx) * 0.036);
                   if (active.id === "towel" || active.id === "jade_cloud") swayAmp = Math.max(0, swayAmp - 5);
                   if (active.id === "gold_yuzu" || active.id === "peach" || active.id === "void_yuzu") swayAmp = Math.max(0, swayAmp - 6.5);
                   spawnBurst(active.x, landedY, "#EF9EA9", 10);
