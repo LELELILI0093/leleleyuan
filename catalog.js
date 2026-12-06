@@ -10,6 +10,16 @@ window.HUB_CONFIG = {
 
 window.CATALOG = [
   {
+    type: "game",
+    slug: "capybara",
+    title: "卡皮巴拉叠橘子 · 温泉情绪稳定大挑战",
+    desc: "亲手撩开日式暖帘步入露天柚子汤！在 1:16 超长一镜通顶水彩画卷中一路叠上五百层创世神域，解锁 12 款立体萌物与 5 档典藏水彩战报长图。",
+    meta: "一镜通顶水彩卷 · 12 款萌物 · 5 档战报图",
+    cover: "covers/capybara.jpg",
+    tags: ["治愈萌宠"],
+    isNew: true
+  },
+  {
     type: "test",
     slug: "bread",
     title: "云朵面包房 · 测测你是一只什么小面包",
