@@ -616,7 +616,7 @@
   <div class="bar-wrap">
     <header class="bar-nav">
       <div class="nav-left">
-        <a href="../" class="wood-slip" aria-label="返回趣味游乐场主页">← 主页</a>
+        <a href="../" class="wood-slip" aria-label="返回乐乐造梦屋主页">← 主页</a>
         <button type="button" class="wood-slip" id="audio-btn" aria-label="切换音效"><span id="audio-lbl">音·开</span></button>
       </div>
       <div class="secret-counter" id="secret-album-btn">图鉴 <span id="classic-count">0</span>/12 · 隐藏 <span id="secret-count">0</span>/3</div>
@@ -629,7 +629,7 @@
         <div class="shop-inner">
           <div class="sign-top">
             <div>
-              <div class="sign-kicker">趣味游乐场 · 现摇特调茶室</div>
+              <div class="sign-kicker">乐乐造梦屋 · 现摇特调茶室</div>
               <h1 class="sign-title">情绪手摇茶吧</h1>
             </div>
             <div class="open-plate">营业中</div>
@@ -1697,7 +1697,7 @@
         /* Top Matcha Shop Banner */
         p.fillStyle = "#2E5E4E"; p.fillRect(46, 46, 764, 72);
         p.fillStyle = "#FCF8F0"; p.font = "bold 24px serif"; p.textAlign = "left";
-        p.fillText("趣味游乐场 · 情绪手摇茶吧", 82, 91);
+        p.fillText("乐乐造梦屋 · 情绪手摇茶吧", 82, 91);
         p.textAlign = "right"; p.font = "bold 21px monospace";
         p.fillText(document.getElementById("res-order-no").textContent, 774, 91);
 
@@ -1793,7 +1793,7 @@
         p.fillStyle = "#2E5E4E"; p.font = "bold 21px serif";
         p.fillText("情绪价值 100% · 热量已由系统代扣", 774, 1192);
         p.fillStyle = "#6E5D4F"; p.font = "17px sans-serif";
-        p.fillText("扫码或搜索《趣味游乐场》定制你的今日特调", 774, 1222);
+        p.fillText("扫码或搜索《乐乐造梦屋》定制你的今日特调", 774, 1222);
 
         const url = c.toDataURL("image/png");
         document.getElementById("poster-img").src = url;
@@ -1812,7 +1812,7 @@
       document.getElementById("copy-btn").addEventListener("click", () => {
         const topsTxt = curProfile.topObjs.length ? curProfile.topObjs.map((x) => x.name).join("+") : "不加料";
         const secTxt = curProfile.secret ? `，还触发了隐藏限定【${curProfile.secret.name}】` : "";
-        const txt = `我在《情绪手摇茶吧》摇出一杯【${curProfile.name}】${secTxt}，测出今日性格是【${curProfile.persona.archetype}】！你也来调一杯测测吧～ ——来自《趣味游乐场》`;
+        const txt = `我在《情绪手摇茶吧》摇出一杯【${curProfile.name}】${secTxt}，测出今日性格是【${curProfile.persona.archetype}】！你也来调一杯测测吧～ ——来自《乐乐造梦屋》`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(() => showToast("特调配方已复制！")).catch(() => fallbackCopy(txt));
         } else fallbackCopy(txt);

@@ -602,7 +602,7 @@
 
     <header class="hud-hangers">
       <div class="wood-tag-group">
-        <a href="../" class="hinoki-tag" id="lele-home-fab" aria-label="返回趣味游乐场主页">← 主页</a>
+        <a href="../" class="hinoki-tag" id="lele-home-fab" aria-label="返回乐乐造梦屋主页">← 主页</a>
         <button type="button" class="hinoki-tag" id="audio-btn" aria-label="切换音效"><span id="audio-lbl">音·开</span></button>
       </div>
 
@@ -1903,7 +1903,7 @@
           pctx.fillText(qFull, 430, 946);
         }
         pctx.fillStyle = tier.text; pctx.globalAlpha = 0.78; pctx.font = "bold 22px serif";
-        pctx.fillText("趣味游乐场 · 五百层露天柚子汤", 430, 1110);
+        pctx.fillText("乐乐造梦屋 · 五百层露天柚子汤", 430, 1110);
         pctx.globalAlpha = 1;
 
         const url = c.toDataURL("image/png");
@@ -1925,7 +1925,7 @@
       document.getElementById("copy-btn").addEventListener("click", () => {
         const rank = document.getElementById("over-rank").textContent;
         const realm = REALMS[getRealmIndex(stack.length)].name;
-        const txt = `我在《卡皮巴拉叠橘子》头顶稳稳叠了 ${stack.length} 层，一路冲到【${realm}】（${score} 分），获封【${rank}】！你能冲上 500 层创世神域吗？——来自《趣味游乐场》`;
+        const txt = `我在《卡皮巴拉叠橘子》头顶稳稳叠了 ${stack.length} 层，一路冲到【${realm}】（${score} 分），获封【${rank}】！你能冲上 500 层创世神域吗？——来自《乐乐造梦屋》`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(() => showToast("战绩文案已复制！")).catch(() => fallbackCopy(txt));
         } else fallbackCopy(txt);

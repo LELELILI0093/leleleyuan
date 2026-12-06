@@ -625,7 +625,7 @@
   <div class="clinic-wrap">
     <header class="care-nav">
       <div class="nav-tabs">
-        <a href="../" class="care-tab" aria-label="返回趣味游乐场主页">← 主页</a>
+        <a href="../" class="care-tab" aria-label="返回乐乐造梦屋主页">← 主页</a>
         <button type="button" class="care-tab" id="audio-btn" aria-label="切换音效"><span id="audio-lbl">音·开</span></button>
       </div>
       <div class="rx-serial">RX · CLOSET-2026</div>
@@ -638,7 +638,7 @@
       <section class="screen active" id="screen-intro">
         <div class="masthead">
           <div>
-            <div class="dept-kicker">趣味游乐场 · 衣橱戒断专科</div>
+            <div class="dept-kicker">乐乐造梦屋 · 衣橱戒断专科</div>
             <h1 class="page-title">买衣服成瘾治疗方案</h1>
           </div>
           <div class="rx-glyph">Rx</div>
@@ -1302,7 +1302,7 @@
         for (let gx = 66; gx < 800; gx += 28) { p.beginPath(); p.moveTo(gx, 46); p.lineTo(gx, 1234); p.stroke(); }
 
         p.fillStyle = "#28594E"; p.font = "bold 22px serif"; p.textAlign = "left";
-        p.fillText("趣味游乐场 · 衣橱戒断专科门诊", 84, 108);
+        p.fillText("乐乐造梦屋 · 衣橱戒断专科门诊", 84, 108);
         p.fillStyle = "#CC3B2B"; p.font = "italic bold 46px Georgia, serif"; p.textAlign = "right";
         p.fillText("Rx", 776, 116);
         p.strokeStyle = "#1F2328"; p.lineWidth = 3;
@@ -1365,7 +1365,7 @@
       }
 
       document.getElementById("copy-btn").addEventListener("click", () => {
-        const txt = `我在《衣橱戒断门诊》确诊为【${curResult.title}（${curResult.alias}）】，剁手成瘾度 ${curResult.index}！已领取专属 30 天戒断治疗方案和买衣劝退器，你也来挂号自查吧～ ——来自《趣味游乐场》`;
+        const txt = `我在《衣橱戒断门诊》确诊为【${curResult.title}（${curResult.alias}）】，剁手成瘾度 ${curResult.index}！已领取专属 30 天戒断治疗方案和买衣劝退器，你也来挂号自查吧～ ——来自《乐乐造梦屋》`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(() => showToast("诊断文案已复制！")).catch(() => fallbackCopy(txt));
         } else fallbackCopy(txt);

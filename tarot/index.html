@@ -1391,7 +1391,7 @@
 
   <div class="app-shell">
     <header class="hud">
-      <a href="../" class="hud-btn" id="lele-home-fab" aria-label="返回趣味游乐场主页">
+      <a href="../" class="hud-btn" id="lele-home-fab" aria-label="返回乐乐造梦屋主页">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
         <span>主页</span>
       </a>
@@ -2751,7 +2751,7 @@
 
         ctx.fillStyle = "#e6c373";
         ctx.font = "bold 21px serif";
-        ctx.fillText("✦ 趣味游乐场 · 星辰塔罗神殿 ✦", 430, c.height - 72);
+        ctx.fillText("✦ 乐乐造梦屋 · 星辰塔罗神殿 ✦", 430, c.height - 72);
 
         const url = c.toDataURL("image/png");
         document.getElementById("poster-img").src = url;
@@ -2771,7 +2771,7 @@
 
       document.getElementById("copy-btn").addEventListener("click", () => {
         const cardNames = getDrawnList().map((c) => `${c.slotName}·${c.cn}(${c.rev ? "逆位" : "正位"})`).join(" / ");
-        const txt = `【星辰塔罗神殿】问题：${userWish}｜抽牌：${cardNames}｜神谕：${buildSummary()} ——来自《趣味游乐场》`;
+        const txt = `【星辰塔罗神殿】问题：${userWish}｜抽牌：${cardNames}｜神谕：${buildSummary()} ——来自《乐乐造梦屋》`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(() => showToast("神谕记录已复制！")).catch(() => fallbackCopy(txt));
         } else fallbackCopy(txt);

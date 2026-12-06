@@ -4,7 +4,7 @@
   const ARROW = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5L10.5 8L6 12.5"/></svg>';
   const mode = document.body.getAttribute("data-mode") || "home";
   const base = document.body.getAttribute("data-base") || "./";
-  const cfg = window.HUB_CONFIG || { brand: "趣味游乐场", subtitle: "免登录 · 打开即玩", footerNote: "测完可保存专属海报" };
+  const cfg = window.HUB_CONFIG || { brand: "乐乐造梦屋", subtitle: "免登录 · 打开即玩", footerNote: "测完可保存专属海报" };
   const catalog = (window.CATALOG || []).filter((item) => !item.hidden);
 
   let activeFilter = mode === "tests" ? "type:test" : mode === "games" ? "type:game" : "all";

@@ -442,7 +442,7 @@
 
   <div class="app-shell">
     <header class="hud">
-      <a href="../" class="hud-btn" id="lele-home-fab" aria-label="返回趣味游乐场主页">
+      <a href="../" class="hud-btn" id="lele-home-fab" aria-label="返回乐乐造梦屋主页">
         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
         <span>主页</span>
       </a>
@@ -1013,7 +1013,7 @@
         ctx.textAlign = "center";
         ctx.fillStyle = "#94a3b8";
         ctx.font = "bold 22px sans-serif";
-        ctx.fillText("趣味游乐场 · 电梯社死 15 秒", 430, 1006);
+        ctx.fillText("乐乐造梦屋 · 电梯社死 15 秒", 430, 1006);
 
         const url = c.toDataURL("image/png");
         document.getElementById("poster-img").src = url;
@@ -1032,7 +1032,7 @@
       }
 
       document.getElementById("copy-btn").addEventListener("click", () => {
-        const txt = `【电梯社死 15 秒战报】我在张总、二姨和前任的视线压迫下拍飞了 ${popped} 个尬聊气泡，获得「${currentEnd.title}」！——来自《趣味游乐场》`;
+        const txt = `【电梯社死 15 秒战报】我在张总、二姨和前任的视线压迫下拍飞了 ${popped} 个尬聊气泡，获得「${currentEnd.title}」！——来自《乐乐造梦屋》`;
         if (navigator.clipboard && navigator.clipboard.writeText) {
           navigator.clipboard.writeText(txt).then(() => showToast("战报已复制，快去发朋友圈！")).catch(() => fallbackCopy(txt));
         } else fallbackCopy(txt);
