@@ -1330,7 +1330,7 @@
           hasLens: false, hasElev: false, clues: 0,
           steps: 0, kills: 0,
           shopBuys: { s1: 0, s2: 0, s3: 0, s4: 0, s5: 0 },
-          talked: {},
+          clueModes: {}, talked: {},
           floors
         };
       }
@@ -1898,6 +1898,43 @@
           saveAuto(); updateHUD(); return;
         }
 
+        /* Caution Hazard (舆论雷区 t1) */
+        if (tok === "t1") {
+          stopWalk();
+          const dmg = trapDmg(G.fl);
+          if (G.hp <= dmg) {
+            sfx("warn");
+            showToast(`精力不足以硬闯雷区（需 > ${dmg}）`);
+            setInfo(`舆论雷区：硬闯需消耗 ${dmg} 精力，请先补充咖啡或绕行！`);
+            return;
+          }
+          pushUndo();
+          G.hp -= dmg;
+          grid[ny][nx] = ".";
+          G.x = nx; G.y = ny; G.steps++;
+          sfx("warn"); boardShake = 5;
+          addFloater(nx, ny, `-${dmg} 雷区`, "#FF6B7B");
+          spawnParticles(nx, ny, "#FF6B7B", 16);
+          setInfo(`你顶住舆论雷区（精力 -${dmg}），成功开辟近道！`);
+          saveAuto(); updateHUD(); checkDeadEnd(); return;
+        }
+
+        /* VIP Warp Portal (贵宾密道传送阵 w1 <-> w2) */
+        if (tok === "w1" || tok === "w2") {
+          stopWalk();
+          const targetTok = tok === "w1" ? "w2" : "w1";
+          const dest = findTok(grid, targetTok);
+          if (dest) {
+            pushUndo();
+            G.x = dest.x; G.y = dest.y; visX = dest.x; visY = dest.y; G.steps++;
+            sfx("secret");
+            addFloater(dest.x, dest.y, "贵宾暗道传送!", "#8EE8FF");
+            spawnParticles(dest.x, dest.y, "#8EE8FF", 20);
+            setInfo("通过贵宾密道传送阵，瞬间跨越封锁玻璃廊！");
+            saveAuto(); updateHUD(); return;
+          }
+        }
+
         /* Doors */
         if (tok === "dY" || tok === "dB" || tok === "dR") {
           const kKey = "k" + tok[1];
@@ -2254,6 +2291,21 @@
         const ty = Math.floor(((ev.clientY - rect.top) / rect.height) * 11);
         if (tx < 0 || tx >= 11 || ty < 0 || ty >= 11) return;
         stopWalk();
+        if (tx === G.x && ty === G.y) {
+          const curTok = G.floors[G.fl][G.y][G.x];
+          if (curTok === "w1" || curTok === "w2") {
+            const dest = findTok(G.floors[G.fl], curTok === "w1" ? "w2" : "w1");
+            if (dest) {
+              pushUndo();
+              G.x = dest.x; G.y = dest.y; visX = dest.x; visY = dest.y; G.steps++;
+              sfx("secret");
+              addFloater(dest.x, dest.y, "贵宾暗道传送!", "#8EE8FF");
+              spawnParticles(dest.x, dest.y, "#8EE8FF", 20);
+              saveAuto(); updateHUD();
+            }
+          }
+          return;
+        }
         const path = bfsPath(tx, ty);
         if (!path) { showToast("无法直接到达该格子"); return; }
         if (path.length === 1) { tryMove(path[0][0] - G.x, path[0][1] - G.y, true); return; }
